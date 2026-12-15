@@ -28,7 +28,7 @@ if(isset($_POST['valoare']) && isset($_POST['zi']) && isset($_POST['luna'])) {
 	    $_SESSION['mesaj'] = "Bon adaugat in baza de date";
 	    header("Location: index.php");
 	} else {
-	    echo "Error: " . $sql . "<br>" . $conn->error;
+	    echo "Eroare la adaugarea bonului";
 	}
 
 	$conn->close();

@@ -24,11 +24,11 @@ else {
 			  <div class="card-body">
 			  	<?php if(isset($_SESSION['mesaj'])) { ?>
 			  		<div class="alert alert-success" role="alert">
-			  		  <?php echo $_SESSION['mesaj']; ?>
+			  		  <?php echo htmlspecialchars($_SESSION['mesaj'], ENT_QUOTES, 'UTF-8'); ?>
 			  		</div>
 			  	<?php } ?>
 			  	<?php if ($pagina>1) { ?>
-			  	<center><h2>Pagina <?php echo $pagina; ?></h2></center>
+			  	<center><h2>Pagina <?php echo htmlspecialchars($pagina, ENT_QUOTES, 'UTF-8'); ?></h2></center>
 			  	<?php } ?>
 			  	<ul class="list-inline" style="float:right;">
 			  	<li class="list-inline-item"><button style="float:right;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#adaugabon">
@@ -75,12 +75,12 @@ else {
 			      	    // output data of each row
 			      	    while($row = $result->fetch_assoc()) {
 			      	        ?><tr>
-			      	        	<th scope="row"><?php echo $row['id']; ?></th>
-			      	        	<td><?php echo $row['valoare']; ?></td>
-			      	        	<td><?php echo $row['zi']; ?></td>
-			      	        	<td><?php echo $row['luna']; ?></td>
-			      	        	<td><?php echo $row['descriere']; ?></td>
-			      	        	<td><div class="btn-group"><button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sterge</button><div class="dropdown-menu"><a class="dropdown-item" href="sterge.php?id=<?php echo $row['id']; ?>">Confirmare stergere</a></div></div></td>
+			      	        	<th scope="row"><?php echo htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8'); ?></th>
+			      	        	<td><?php echo htmlspecialchars($row['valoare'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><?php echo htmlspecialchars($row['zi'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><?php echo htmlspecialchars($row['luna'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><?php echo htmlspecialchars($row['descriere'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><div class="btn-group"><button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sterge</button><div class="dropdown-menu"><a class="dropdown-item" href="sterge.php?id=<?php echo htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8'); ?>">Confirmare stergere</a></div></div></td>
 			      	        	</tr>
 			      	        	<?php }
 			      	} else {

@@ -48,11 +48,11 @@ if(isset($_POST['valoare']) && isset($_POST['zi']) && isset($_POST['luna'])) { ?
 			      	    // output data of each row
 			      	    while($row = $result->fetch_assoc()) {
 			      	        ?><tr>
-			      	        	<th scope="row"><?php echo $row['id']; ?></th>
-			      	        	<td><?php echo $row['valoare']; ?></td>
-			      	        	<td><?php echo $row['zi']; ?></td>
-			      	        	<td><?php echo $row['luna']; ?></td>
-			      	        	<td><a href="sterge.php?id=<?php echo $row['id']; ?>" class="btn btn-danger">Sterge</a></td>
+			      	        	<th scope="row"><?php echo htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8'); ?></th>
+			      	        	<td><?php echo htmlspecialchars($row['valoare'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><?php echo htmlspecialchars($row['zi'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><?php echo htmlspecialchars($row['luna'], ENT_QUOTES, 'UTF-8'); ?></td>
+			      	        	<td><a href="sterge.php?id=<?php echo htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-danger">Sterge</a></td>
 			      	        	</tr>
 			      	        	<?php }
 			      	} else {
