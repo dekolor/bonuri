@@ -37,12 +37,14 @@ if(isset($_POST['valoare']) && isset($_POST['zi']) && isset($_POST['luna'])) { ?
 			      	    die("Connection failed: " . $conn->connect_error);
 			      	}
 
-			      	$valoare = $_POST['valoare'];
-			      	$zi = $_POST['zi'];
-			      	$luna = $_POST['luna'];
+			      	$valoare = (int)$_POST['valoare'];
+			      	$zi = (int)$_POST['zi'];
+			      	$luna = (int)$_POST['luna'];
 
-			      	$sql = "SELECT * FROM bonuri WHERE valoare='$valoare' AND zi='$zi' AND luna='$luna'";
-			      	$result = $conn->query($sql);
+			      	$stmt = $conn->prepare("SELECT * FROM bonuri WHERE valoare=? AND zi=? AND luna=?");
+			      	$stmt->bind_param("iii", $valoare, $zi, $luna);
+			      	$stmt->execute();
+			      	$result = $stmt->get_result();
 
 			      	if ($result->num_rows > 0) {
 			      	    // output data of each row

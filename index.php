@@ -1,6 +1,6 @@
 <?php session_start(); 
 if(isset($_GET['pagina']) && !empty($_GET['pagina'])) {
-	$pagina = $_GET['pagina'];
+	$pagina = max(1, (int)$_GET['pagina']);
 }
 else {
 	$pagina = 1;
@@ -68,8 +68,10 @@ else {
 
 			      	$offset = ($pagina-1)*10;
 
-			      	$sql = "SELECT * FROM bonuri ORDER BY id DESC LIMIT 10 OFFSET $offset";
-			      	$result = $conn->query($sql);
+			      	$stmt = $conn->prepare("SELECT * FROM bonuri ORDER BY id DESC LIMIT 10 OFFSET ?");
+			      	$stmt->bind_param("i", $offset);
+			      	$stmt->execute();
+			      	$result = $stmt->get_result();
 
 			      	if ($result->num_rows > 0) {
 			      	    // output data of each row

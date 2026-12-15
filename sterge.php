@@ -7,12 +7,13 @@ if(isset($_GET['id'])) {
 	    die("Connection failed: " . $conn->connect_error);
 	}
 
-	$id = mysqli_escape_string($conn, $_GET['id']);
+	$id = (int)$_GET['id'];
 
 	// sql to delete a record
-	$sql = "DELETE FROM bonuri WHERE id='$id'";
+	$stmt = $conn->prepare("DELETE FROM bonuri WHERE id=?");
+	$stmt->bind_param("i", $id);
 
-	if ($conn->query($sql) === TRUE) {
+	if ($stmt->execute()) {
 	    session_start();
 	    $_SESSION['mesaj'] = "Bon sters din baza de date";
 	    header("Location: index.php");
