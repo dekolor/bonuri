@@ -17,7 +17,7 @@ if(isset($_GET['id'])) {
 	    $_SESSION['mesaj'] = "Bon sters din baza de date";
 	    header("Location: index.php");
 	} else {
-	    echo "Error deleting record: " . $conn->error;
+	    echo "Eroare la stergerea bonului";
 	}
 
 	$conn->close();
